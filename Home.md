@@ -1,4 +1,4 @@
-# API
+# Low-level API
 
 Here is the full Node-OpenCL API. As it should correspond as much as possible to the original OpenCL specifications, we are not providing a documentation for each functions.
 
