@@ -129,5 +129,9 @@ Since providing a size is quite weird in JS, ```setKernelArg``` takes a string a
 ## Sampler
 
 ```typescript
-
+- createSampler:Sampler(ctx:Context, norm:bool, addressing_mode:number, filter_mode:number)
+- createSamplerWithProperties:Sampler(ctx:Context, props:[number])
+- retainSampler:void(s:Sampler)
+- releaseSampler:void(s:Sampler)
+- getSamplerInfo:any(s:Sampler, param:number)
 ```
