@@ -69,6 +69,19 @@ Since all functions from CQ returns an useless error code (as we use exceptions 
 
 ## Kernel
 
+Since providing a size is quite weird in JS, ```setKernelArg``` takes a string as argument for type (it should be the same type as in your CL program).
+
+```typescript
+- createKernel:Kernel(p:Program, kernel_name:string)
+- createKernelsInProgram:Kernel(p:Program)
+- retainKernel:void(k:Kernel)
+- releaseKernel:void(k:Kernel)
+- setKernelArg:void(k:Kernel, index:number, type:string, value:any)
+- getKernelInfo:any(k:Kernel, param:number)
+- getKernelArgInfo:any(k:Kernel, idx:number, param:number)
+- getKernelWorkgroupInfo:any(k:Kernel, d:Device, param:number)
+```
+
 ## MemObject
 
 ## Pipe
