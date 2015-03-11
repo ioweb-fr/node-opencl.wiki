@@ -84,6 +84,18 @@ Since providing a size is quite weird in JS, ```setKernelArg``` takes a string a
 
 ## MemObject
 
+```typescript
+- createBuffer:MemObject(ctx:Context, flags:number, size:number, host_pointer:JSBuffer)
+- createSubBuffer:MemObject(b:MemObject, flags:number, create_type:number, create_info:Object)
+- createImage:MemObject(ctx:Context, flags:number, image_format:Object, image_desc:Object, host_ptr:JSBuffer)
+- createImage2D:MemObject(ctx:Context, flags:number, image_format:Object, width:number, height:number, row_pitch:number, host_ptr:JSBuffer)
+- retainMemObject:void(mo:MemObject)
+- releaseMemObject:void(mo:MemObject)
+- getSupportedImageFormats:[Object](ctx:Context, flags:number, image_type:number)
+- getMemObjInfo:any(mo:MemObject, param:number)
+- getImageInfo:any(image:MemObject, param:number)
+```
+
 ## Pipe
 
 ## Platform
