@@ -3,7 +3,7 @@
 Here is the full Node-OpenCL API. As it should correspond as much as possible to the original OpenCL specifications, we are not providing a documentation for each functions.
 
 ## Context
-```
+```typescript
 - createContext:Context(properties:[number], devices:[Device], callback:Function, errorCallback:Function)
 - createContextFromType:Context(properties:[number], deviceType:[number])
 - retainContext:void(ctx:Context)
@@ -15,7 +15,7 @@ Here is the full Node-OpenCL API. As it should correspond as much as possible to
 
 Since all functions from CQ returns an useless error code (as we use exceptions in bad cases), we have changed the original API to have a more JS like behaviour : the event argument is not a reference to a previously created user event, but a boolean. If it is false, it returns nothing; otherwise it returns an already bound event.
 
-```
+```typescript
 - createCommandQueue:CommandQueue(ctx:Context, dev:Device, props:Number)
 - createCommandQueueWithProperties:CommandQueue(ctx:Context, dev:Device, props:[number])
 - retainCommandQueue:void(cq:CommandQueue)
@@ -45,9 +45,27 @@ Since all functions from CQ returns an useless error code (as we use exceptions 
 - enqueueWaitForEvents:maybeEvent(cq:CommandQueue, wait_list:[events])
 - enqueueBarrier:maybeEvent(cq:CommandQueue)
 ```
+
 ## Device
 
+```typescript
+- getDevicesIDs:[Device](p:Platform, type:number)
+- getDeviceInfo:any(d:Device, param:number)
+- createSubDevices:[Device](d:Device, props:[number])
+```
+
 ## Event
+
+```typescript
+- waitForEvents:void(evs:[Event])
+- getEventInfo:any(e:Event, param:number)
+- createUserEvent:Event(ctx:Context)
+- retainEvent:void(e:Event)
+- releaseEvent:void(e:Event)
+- setUserEventStatus:void(e:Event, status:number)
+- getEventProfilingInfo:any(e:Event, param:number)
+- setEventCallback:void(e:Event, status_type:number, handle:Function, userData:Object)
+```
 
 ## Kernel
 
