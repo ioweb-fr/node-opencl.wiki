@@ -98,8 +98,31 @@ Since providing a size is quite weird in JS, ```setKernelArg``` takes a string a
 
 ## Pipe
 
+```typescript
+- createPipe:MemObject(ctx:Context, flags:number, size:number, qty:number)
+- getPipeInfo:any(pipe:MemObject, param:number)
+```
+
 ## Platform
+
+```typescript
+- getPlatformIDs:[Platform]()
+- getPlatformInfo:any(p:Platform, param:number)
+```
 
 ## Program
 
+```typescript
+- createProgramWithSource:Program(ctx:Context, src:string)
+- createProgramWithBinaries:Program(ctx:Context, devices:[Device], binaries:[ProgramBinary])
+- createProgramWithBuiltinKernels:Program(ctx:Context, devices:[Device], kernels:[String])
+- retainProgram(p:Program)
+- releaseProgram(p:Program)
+- buildProgram(p:Program, devices:[Device], options:string, callback:Function)
+[...]
+```
+
 ## Sampler
+
+```typescript
+```
