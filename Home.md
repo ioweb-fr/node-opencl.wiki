@@ -119,7 +119,9 @@ Since providing a size is quite weird in JS, ```setKernelArg``` takes a string a
 - retainProgram(p:Program)
 - releaseProgram(p:Program)
 - buildProgram(p:Program, devices:[Device], options:string, callback:Function)
-[...]
+- compileProgram(p:Program, devices:[Device], options:string, headers:[Program], names:[string], callback:Function)
+- linkProgram(p:Program, devices:[Device], options:string, input_programs:[Program], callback: Function)
+
 ```
 
 ## Sampler
