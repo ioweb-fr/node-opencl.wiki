@@ -43,7 +43,11 @@ Since all functions from CQ returns an useless error code (as we use exceptions 
 - enqueueBarrierWithWaitList:maybeEvent(cq:CommandQueue, wait_list:[events], ret_event:bool)
 - enqueueMarker:maybeEvent(cq:CommandQueue, ret_event:bool)
 - enqueueWaitForEvents:maybeEvent(cq:CommandQueue, wait_list:[events])
-- enqueueBarrier:maybeEvent(cq:CommandQueue)
+- enqueueBarrier:void(cq:CommandQueue)
+
+- enqueueMapBuffer:{buffer:JSBuffer, event:maybeEvent}(cq:CommandQueue, buf:MemObject, blocking:Boolean, flags:Number, offset:Number, size:Number, wait_list:[events], ret_event:bool)
+- enqueueMapImage:{buffer:JSBuffer, event:maybeEvent}(cq:CommandQueue, buf:MemObject, blocking:Boolean, flags:Number, origin:[number], region:[number], row_pitch:number, slice_pitch:number, wait_list:[events], ret_event:bool)
+- enqueueUnmapMemObject:maybeEvent(cq:CommandQueue, buf:MemObject, ptr:JSBuffer, wait_list:[events], ret_event:bool)
 ```
 
 ## Device
