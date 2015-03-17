@@ -139,3 +139,15 @@ Since providing a size is quite weird in JS, ```setKernelArg``` takes a string a
 - releaseSampler:void(s:Sampler)
 - getSamplerInfo:any(s:Sampler, param:number)
 ```
+
+## SVM
+
+```typescript
+- SVMAlloc:JSBuffer(ctx:Context, flags:Number, size:Number, alignment:Number)
+- SVMFree:void(ctx:Context, ptr:JSBuffer)
+- enqueueSVMFree:maybeEvent(cq:CommandQueue, ptrs:[JSBuffer], wait_list:[events], ret_event:bool)
+- enqueueSVMMemcpy:maybeEvent(cq:CommandQueue, blocking:bool, src:JSBuffer, dst:JSBuffer, size:Number, wait_list:[events], ret_event:bool)
+- enqueueSVMMemFill:maybeEvent(cq:CommandQueue, buf:JSBuffer, dst:JSBuffer, size:Number, wait_list:[events], ret_event:bool)
+- enqueueSVMMap:maybeEvent(cq:CommandQueue, blocking:bool, flags:Number, ptr:JSBuffer, wait_list:[events], ret_event:bool)
+- enqueueSVMUnmap:maybeEvent(cq:CommandQueue, ptr:JSBuffer, wait_list:[events], ret_event:bool)
+```
